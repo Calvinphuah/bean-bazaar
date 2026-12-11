@@ -38,6 +38,12 @@ export default [
     },
   },
 
+  // Cypress specs run in Mocha with Cypress's own globals.
+  {
+    files: ["cypress/**/*.ts"],
+    languageOptions: { globals: { ...globals.mocha, cy: "readonly", Cypress: "readonly", expect: "readonly" } },
+  },
+
   // The balance sim prints its report.
   {
     files: ["scripts/**/*.ts"],

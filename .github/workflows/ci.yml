@@ -32,3 +32,29 @@ jobs:
 
       - name: Build
         run: npx vite build
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Installs packages, builds and serves the game, waits for it, then runs every spec.
+      - name: Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          start: npm run preview
+          wait-on: "http://localhost:4173"
+
+      - name: Keep failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
